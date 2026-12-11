@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import "./App.css";
 import { toast } from "react-toastify";
+import AppRoutes from "./routes/AppRoutes";
 
 const App = () => {
   useEffect(() => {
@@ -8,9 +9,7 @@ const App = () => {
   }, []);
   return (
     <>
-      <div>
-        <h2 className="text-center">Welcome to my School Canteen.</h2>
-      </div>
+      <AppRoutes />
     </>
   );
 };
