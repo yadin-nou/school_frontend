@@ -2,7 +2,7 @@ import hereIMG from "../../assets/hero.png";
 const HeroLayout = () => {
   return (
     <>
-      <div className="hero bg-base-100">
+      <div className="hero bg-amber-50 ">
         <div className="hero-content flex-col lg:flex-row-reverse">
           <img
             alt="Tailwind CSS hero component"
@@ -10,20 +10,26 @@ const HeroLayout = () => {
             className="max-w-sm rounded-lg shadow-2xl"
           />
           <div>
-            <h1 className="text-5xl font-bold text-primary">About me</h1>
-            <p className="py-6">
-              Full Stack Developer with 1+ years of hands-on experience building
-              responsive, high-performance web apps using Javascript, JSON,
-              RESTful APIs, Bootstrap, HTML, CSS, React JS, NodeJS, ExpressJS,
-              PHP,Flask, MongoDB and MySQL. Previously worked as a Transport
-              Coordinator role at DHL Supply Chain, gaining exposure to
-              large-scale enterprise systems, workflow management, and
-              operational processes in a high-volume logistics environment. I
-              believe my background and enthusiasm for technology will be an
-              asset to your team, and I am excited about the possibility of
-              contributing to your innovative projects.
+            <h3 className="bg-amber-200 text-amber-900 w-55 text-center rounded text-xs mb-5 h-6 flex flex-row justify-center items-center">
+              SCHOOL CANTEEN PRE-ORDERING
+            </h3>
+            <h1 className="text-5xl font-bold text-purple-900">
+              Order Lunch today,
+              <br />
+              <span className="text-amber-600">skip the squue</span> at school.
+            </h1>
+            <p className="py-6 text-gray-600">
+              Parents pre-order canteen meals for their children in a few taps.
+              <br />
+              Canteen staff see every order on a kitchen display, so food is
+              ready when students are.
             </p>
-            <button className="btn btn-primary">Get Started</button>
+            <div className="flex gap-3">
+              <button className="btn bg-purple-900 text-white">Order</button>
+              <button className="btn  bg-purple-900  text-white">
+                View Menu
+              </button>
+            </div>
           </div>
         </div>
       </div>

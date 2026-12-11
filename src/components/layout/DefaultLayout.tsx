@@ -6,7 +6,7 @@ const DefaultLayout = () => {
   return (
     <>
       {/* wrapper */}
-      <div className="bg-base-100 w-full">
+      <div className="w-full">
         {/* container */}
         <div className="max-w-6xl mx-auto px-4">
           {/* navbar */}
@@ -22,7 +22,6 @@ const DefaultLayout = () => {
           </div>
         </div>
       </div>
-      ;
     </>
   );
 };

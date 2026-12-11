@@ -50,10 +50,18 @@ const Header = () => {
           </div>
 
           <div className="navbar-end">
-            <div className="flex cursor-pointer gap-2">
-              <div>Login</div>
-              <div>Signup</div>
-            </div>
+            <ul className="menu menu-horizontal px-1">
+              <li>
+                <button className="btn  bg-purple-900 hover:bg-amber-600 text-white">
+                  Login
+                </button>
+              </li>
+              <li>
+                <button className="btn  bg-purple-900 hover:bg-amber-600 text-white">
+                  Signup
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
         {/* Menu in mobile view */}

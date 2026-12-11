@@ -8,9 +8,9 @@ const App = () => {
     toast.success("Welcome to the page");
   }, []);
   return (
-    <>
+    <div>
       <AppRoutes />
-    </>
+    </div>
   );
 };
 
