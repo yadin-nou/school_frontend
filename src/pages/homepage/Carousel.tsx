@@ -17,6 +17,7 @@ const Carousel = () => {
             className="rounded-box"
           />
         </div>
+
         <div className="carousel-item">
           <img
             alt="Tailwind CSS component"

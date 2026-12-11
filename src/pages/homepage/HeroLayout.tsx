@@ -1,4 +1,3 @@
-import hereIMG from "../../assets/hero.png";
 import Carousel from "./Carousel";
 const HeroLayout = () => {
   return (
@@ -18,7 +17,7 @@ const HeroLayout = () => {
             <h1 className="text-5xl font-bold text-purple-900">
               Order Lunch today,
               <br />
-              <span className="text-amber-600">skip the squue</span> at school.
+              <span className="text-amber-600">skip the queue</span> at school.
             </h1>
             <p className="py-6 text-gray-600">
               Parents pre-order canteen meals for their children in a few taps.
@@ -27,8 +26,10 @@ const HeroLayout = () => {
               ready when students are.
             </p>
             <div className="flex gap-3">
-              <button className="btn bg-purple-900 text-white">Order</button>
-              <button className="btn  bg-purple-900  text-white">
+              <button className="btn bg-purple-900  hover:bg-amber-600 text-white">
+                Order
+              </button>
+              <button className="btn  bg-purple-900  hover:bg-amber-600  text-white">
                 View Menu
               </button>
             </div>
