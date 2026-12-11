@@ -1,3 +1,4 @@
+import canTeenLogo from "../../assets/school-canteen-logo.png";
 const Header = () => {
   return (
     <>
@@ -30,7 +31,12 @@ const Header = () => {
                 />
               </svg>
             </label>
-            <button className="btn btn-ghost text-xl">School Canteen</button>
+            {/* <button className="btn btn-ghost text-xl">School Canteen</button> */}
+            <img
+              src={canTeenLogo}
+              alt="school canteen logo"
+              className="cursor-pointer"
+            />
           </div>
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
@@ -71,16 +77,13 @@ const Header = () => {
               <button>Home</button>
             </li>
             <li>
-              <button>Skills</button>
+              <button>Menu</button>
             </li>
             <li>
-              <button>About</button>
+              <button>Contact</button>
             </li>
             <li>
-              <button>Projects</button>
-            </li>
-            <li>
-              <button>Contacts</button>
+              <button>FAQ</button>
             </li>
           </ul>
         </div>

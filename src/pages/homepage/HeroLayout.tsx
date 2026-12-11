@@ -1,14 +1,16 @@
 import hereIMG from "../../assets/hero.png";
+import Carousel from "./Carousel";
 const HeroLayout = () => {
   return (
     <>
       <div className="hero bg-amber-50 ">
         <div className="hero-content flex-col lg:flex-row-reverse">
-          <img
+          {/* <img
             alt="Tailwind CSS hero component"
             src={hereIMG}
             className="max-w-sm rounded-lg shadow-2xl"
-          />
+          /> */}
+          <Carousel />
           <div>
             <h3 className="bg-amber-200 text-amber-900 w-55 text-center rounded text-xs mb-5 h-6 flex flex-row justify-center items-center">
               SCHOOL CANTEEN PRE-ORDERING

@@ -6,6 +6,7 @@ const HomePage = () => {
     <div>
       {/* Left:Information for lunch order ,Right: Slide Show */}
       <HeroLayout />
+      {/* Popular Foods */}
     </div>
   );
 };
