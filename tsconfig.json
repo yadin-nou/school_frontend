@@ -2,7 +2,8 @@
   "compilerOptions": {
     "target": "ES2020",
     "lib": ["ES2020", "DOM"],
-    "module": "ES6",
+    "module": "ESNext", //import.meta
+    "types": ["vite/client"], //make typescript understand .env
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,

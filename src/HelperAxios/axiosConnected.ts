@@ -1,5 +1,5 @@
 import axios, { type AxiosRequestConfig, type Method } from "axios";
-interface DataMemberAPI {
+export interface DataMemberAPI {
   method: Method; // "get", "post", "put", "patch", "delete"
   url: string;
   data?: unknown; // optional: GET and DELETE have no body
