@@ -90,20 +90,32 @@ const Signup = () => {
               Registration
             </legend>
             <form>
-              {formSignup.map((fm) => (
-                <div>
+              {formSignup.map((fm, k) => (
+                <div key={k + 1}>
                   <label className="label">{fm.label}</label>
                   <br />
                   <input
                     type={fm.type}
-                    className="input text-gray-900 w-md"
+                    className="input text-gray-900 w-xs sm:w-xl" //// 320px on phones, 448px from 640px up
                     placeholder={fm.placeholder}
                     required={fm.required}
                     name={fm.name}
-                    value={fm.value}
+                    onChange={handleOnChange}
                   />
                 </div>
               ))}
+              <div className="text-amber-600">
+                <ul>
+                  {pwdErrors.length > 0 &&
+                    pwdErrors.map((pwd) => <li key={pwd}>{pwd}</li>)}
+                </ul>
+              </div>
+              <button
+                className="btn w-full mt-4  bg-purple-900 hover:bg-amber-600 text-white"
+                disabled={pwdErrors.length !== 0}
+              >
+                Submit
+              </button>
             </form>
           </fieldset>
         </div>
