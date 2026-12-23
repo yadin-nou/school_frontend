@@ -75,9 +75,9 @@ const Signup = () => {
   return (
     <>
       <div className="hero bg-amber-50 ">
-        <div className="hero-content flex-col items-start lg:flex-row-reverse gap-25">
+        <div className="hero-content flex-col justify-between items-start lg:flex-row-reverse gap-10">
           <div>
-            <h1>Step by to Signup</h1>
+            <h1>Step by step to Signup</h1>
             <ul className="steps steps-vertical w-60">
               <li className="step step-primary">Complete the Form.</li>
               <li className="step step-primary">Check Your email.</li>
@@ -85,30 +85,26 @@ const Signup = () => {
               <li className="step step-primary">Your account activated</li>
             </ul>
           </div>
-          <fieldset className="fieldset rounded-box  border w-full mx-auto pt-2 p-1 ps-2 text-gray-500">
+          <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
             <legend className="fieldset-legend  text-purple-900 text-4xl">
               Registration
             </legend>
-            <label className="label">Title</label>
-            <input
-              type="text"
-              className="input  text-gray-900 w-xs"
-              placeholder="My awesome page"
-            />
-
-            <label className="label">Slug</label>
-            <input
-              type="text"
-              className="input  text-gray-900"
-              placeholder="my-awesome-page"
-            />
-
-            <label className="label">Author</label>
-            <input
-              type="text"
-              className="input   text-gray-900"
-              placeholder="Name"
-            />
+            <form>
+              {formSignup.map((fm) => (
+                <div>
+                  <label className="label">{fm.label}</label>
+                  <br />
+                  <input
+                    type={fm.type}
+                    className="input text-gray-900 w-md"
+                    placeholder={fm.placeholder}
+                    required={fm.required}
+                    name={fm.name}
+                    value={fm.value}
+                  />
+                </div>
+              ))}
+            </form>
           </fieldset>
         </div>
       </div>
