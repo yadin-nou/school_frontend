@@ -1,5 +1,8 @@
+import { Link, NavLink } from "react-router-dom";
 import canTeenLogo from "../../assets/school-canteen-logo.png";
 const Header = () => {
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `btn text-white hover:bg-amber-600 ${isActive ? "bg-amber-600" : "bg-purple-900"}`;
   return (
     <>
       <div className="max-lg:collapse bg-base-200 lg:mb-3 shadow-sm w-full rounded-md">
@@ -41,7 +44,9 @@ const Header = () => {
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
               <li>
-                <button>Home</button>
+                <button>
+                  <Link to="/">Home</Link>
+                </button>
               </li>
               <li>
                 <button>Menu</button>
@@ -58,14 +63,14 @@ const Header = () => {
           <div className="navbar-end">
             <ul className="menu menu-horizontal px-1">
               <li>
-                <button className="btn  bg-purple-900 hover:bg-amber-600 text-white">
+                <NavLink to="/login" className={linkClass}>
                   Login
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button className="btn  bg-purple-900 hover:bg-amber-600 text-white">
+                <NavLink to="/signup" className={linkClass}>
                   Signup
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
@@ -74,7 +79,9 @@ const Header = () => {
         <div className="collapse-content lg:hidden z-1">
           <ul className="menu">
             <li>
-              <button>Home</button>
+              <button>
+                <Link to="/">Home</Link>
+              </button>
             </li>
             <li>
               <button>Menu</button>
