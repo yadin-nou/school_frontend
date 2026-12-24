@@ -1,8 +1,11 @@
-import React from "react";
-import Carousel from "../homepage/Carousel";
+import { SubmitEvent, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
+import { signupNewUserAction } from "../../features/auth/authAction";
+import { userObj } from "../../features/auth/authAPI";
+import { toast } from "react-toastify";
 
 const Signup = () => {
+  const [spinner, setSpinner] = useState(false);
   type SignupForm = {
     fName: string;
     lName: string;
@@ -40,7 +43,7 @@ const Signup = () => {
       value: formData.lName,
     },
     {
-      type: "text",
+      type: "email",
       name: "email",
       label: "Email",
       required: true,
@@ -72,6 +75,23 @@ const Signup = () => {
       value: formData.cpassword,
     },
   ];
+
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSpinner(true);
+    const pendingRes = signupNewUserAction(formData);
+    toast.promise(pendingRes, { pending: "Please wait..." });
+    const { status, message } = await pendingRes;
+    if (status === "error") {
+      toast.error(message);
+      setSpinner(false);
+    } else {
+      toast.success(message);
+      setSpinner(false);
+      setFormData(initial);
+    }
+  };
+
   return (
     <>
       <div className="hero bg-amber-50 ">
@@ -89,7 +109,7 @@ const Signup = () => {
             <legend className="fieldset-legend  text-purple-900 text-4xl">
               Registration
             </legend>
-            <form>
+            <form onSubmit={handleSubmit}>
               {formSignup.map((fm, k) => (
                 <div key={k + 1}>
                   <label className="label">{fm.label}</label>
@@ -110,12 +130,22 @@ const Signup = () => {
                     pwdErrors.map((pwd) => <li key={pwd}>{pwd}</li>)}
                 </ul>
               </div>
-              <button
-                className="btn w-full mt-4  bg-purple-900 hover:bg-amber-600 text-white"
-                disabled={pwdErrors.length !== 0}
-              >
-                Submit
-              </button>
+              {spinner ? (
+                <button
+                  disabled
+                  className="btn w-full mt-2 mb-2 bg-purple-900 text-white"
+                >
+                  <span className="loading loading-spinner"></span>
+                  Loading
+                </button>
+              ) : (
+                <button
+                  className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white"
+                  disabled={pwdErrors.length !== 0}
+                >
+                  Submit
+                </button>
+              )}
             </form>
           </fieldset>
         </div>

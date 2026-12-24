@@ -4,19 +4,20 @@ const authRoute = "/api/v1/auth";
 const baseURL = import.meta.env.VITE_SERVER_URL;
 const urlRoute = `${baseURL}${authRoute}`;
 export type userObj = {
-  fName: string;
-  lName: string;
-  status: "active" | "inactive";
-  role: "parent" | "admin" | "staff";
-  email: string;
-  phone: string;
-  password: string;
+  fName?: string;
+  lName?: string;
+  status?: "active" | "inactive";
+  role?: "parent" | "admin" | "staff";
+  email?: string;
+  phone?: string;
+  password?: string;
   refreshJWT?: string;
   avatar?: string;
   cpassword?: string;
 };
 
 export const signupNewUserAPI = async (data: userObj) => {
+  console.log(urlRoute);
   data.cpassword = undefined; // make cpassword to empty
   const user: DataMemberAPI = {
     method: "post",
