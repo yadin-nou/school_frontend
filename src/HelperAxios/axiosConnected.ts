@@ -6,7 +6,7 @@ export interface DataMemberAPI {
   headers?: AxiosRequestConfig["headers"]; // optional: use axios's own headers type
 }
 
-interface ApiResult {
+export interface ApiResult {
   status: string;
   message: string;
   payload?: unknown;

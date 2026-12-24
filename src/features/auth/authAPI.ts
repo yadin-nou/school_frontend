@@ -17,11 +17,29 @@ export type userObj = {
 };
 
 export const signupNewUserAPI = async (data: userObj) => {
-  console.log(urlRoute);
+  //  console.log(urlRoute);
   data.cpassword = undefined; // make cpassword to empty
   const user: DataMemberAPI = {
     method: "post",
     url: urlRoute + "/register",
+    data,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+  const result = await processAPI(user);
+  return result;
+};
+
+export type activateData = {
+  sessionId: string;
+  t: string;
+};
+
+export const VerifyUserAPI = async (data: activateData) => {
+  const user: DataMemberAPI = {
+    method: "post",
+    url: urlRoute + "/activate-user",
     data,
     headers: {
       "Content-Type": "application/json",

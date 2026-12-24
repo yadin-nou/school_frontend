@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import DefaultLayout from "../components/layout/DefaultLayout";
 import UserLayout from "../components/layout/UserLayout";
 import { HomePage, SignUp } from "../pages";
+import VerifyUser from "../pages/auth/VerifyUser";
 
 const AppRoutes = () => {
   return (
@@ -11,11 +12,12 @@ const AppRoutes = () => {
         <Route path="/" element={<DefaultLayout />}>
           <Route index element={<HomePage />}></Route>
           <Route path="/signup" element={<SignUp />}></Route>
+          <Route path="/activate-user" element={<VerifyUser />}></Route>
           {/* <Route path="/books" element={<HomePage />}></Route>
           
           <Route path="/login" element={<SignInPage />}></Route>
           <Route path="/logout" element={<HomePage />}></Route>
-          <Route path="/activate-user" element={<VerifyUser />}></Route>
+          
           <Route path="/carts" element={<CartPage />}></Route> */}
           {/* <Route
             path="/forget-password"

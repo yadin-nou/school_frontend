@@ -3,6 +3,7 @@ import useFormHook from "../../hooks/useFormHook";
 import { signupNewUserAction } from "../../features/auth/authAction";
 import { userObj } from "../../features/auth/authAPI";
 import { toast } from "react-toastify";
+import AlertMessage from "../../components/alert/AlertMessage";
 
 const Signup = () => {
   const [spinner, setSpinner] = useState(false);
@@ -158,25 +159,11 @@ const Signup = () => {
           </div>
         ) : (
           <div className="hero-content lg:flex-row-reverse gap-10">
-            <div role="alert" className="alert alert-success">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 shrink-0 stroke-current"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <span>
-                Your account has been added, please check your email to
-                activate.
-              </span>
-            </div>
+            <AlertMessage
+              clc="alert-success"
+              mgs="Your account has been added, please check your email to
+                activate."
+            />
           </div>
         )}
       </div>
