@@ -48,3 +48,16 @@ export const VerifyUserAPI = async (data: activateData) => {
   const result = await processAPI(user);
   return result;
 };
+
+export const ReActiveUserAPI = async (data: userObj) => {
+  const user: DataMemberAPI = {
+    method: "post",
+    url: urlRoute + "/reactivate-user",
+    data,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+  const result = await processAPI(user);
+  return result;
+};

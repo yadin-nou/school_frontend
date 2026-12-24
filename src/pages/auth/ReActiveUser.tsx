@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { SubmitEvent, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
 import AlertMessage from "../../components/alert/AlertMessage";
+import { ReactivateUserAction } from "../../features/auth/authAction";
+import { toast } from "react-toastify";
 
 const ReActiveUser = () => {
   const [spinner, setSpinner] = useState(false);
@@ -24,6 +26,27 @@ const ReActiveUser = () => {
       value: formData.email,
     },
   ];
+  const formClear = {
+    email: "",
+  };
+
+  const handleOnSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSpinner(true);
+    const pendingRs = ReactivateUserAction(formData);
+    toast.promise(pendingRs, { pending: "Please wait..." });
+    const { status, message } = await pendingRs;
+    if (status === "success") {
+      setSpinner(false);
+      toast.success(message);
+      setFormData(formClear);
+      setShow(true);
+    } else {
+      setSpinner(false);
+      toast.error(message);
+      setShow(false);
+    }
+  };
 
   return (
     <div>
@@ -32,9 +55,9 @@ const ReActiveUser = () => {
           <div className="hero-content flex-col justify-between items-start lg:flex-row-reverse gap-10">
             <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
               <legend className="fieldset-legend  text-purple-900 text-4xl">
-                Registration
+                Re-Activate Account
               </legend>
-              <form>
+              <form onSubmit={handleOnSubmit}>
                 {formSignup.map((fm, k) => (
                   <div key={k + 1}>
                     <label className="label">{fm.label}</label>

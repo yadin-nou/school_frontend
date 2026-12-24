@@ -43,8 +43,13 @@ const VerifyUser = () => {
           <>
             {response.status === "success" ? (
               <>
-                <AlertMessage clc="alert-success" mgs={response.message} />
-                <Link to="/login"> Login Now</Link>
+                <div>
+                  <AlertMessage clc="alert-success" mgs={response.message} />
+                  <br />
+                  <Link to="/login">
+                    <AlertMessage clc="alert-info alert-dash" mgs="Login Now" />
+                  </Link>
+                </div>
               </>
             ) : (
               <>
