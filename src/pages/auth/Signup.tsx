@@ -4,6 +4,7 @@ import { signupNewUserAction } from "../../features/auth/authAction";
 import { userObj } from "../../features/auth/authAPI";
 import { toast } from "react-toastify";
 import AlertMessage from "../../components/alert/AlertMessage";
+import { Link } from "react-router-dom";
 
 const Signup = () => {
   const [spinner, setSpinner] = useState(false);
@@ -111,6 +112,12 @@ const Signup = () => {
                 </li>
                 <li className="step step-primary">Your account activated</li>
               </ul>
+              <div>
+                {" "}
+                <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
+                  <Link to="/re-active">Re-activate your account</Link>
+                </button>
+              </div>
             </div>
             <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
               <legend className="fieldset-legend  text-purple-900 text-4xl">
