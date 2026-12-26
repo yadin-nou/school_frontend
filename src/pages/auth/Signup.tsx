@@ -102,8 +102,8 @@ const Signup = () => {
       <div className="hero bg-amber-50 ">
         {!show ? (
           <div className="hero-content flex-col justify-between items-start lg:flex-row-reverse gap-10">
-            <div>
-              <h1>Step by step to Signup</h1>
+            <div className="pt-5">
+              <h1>Step by step to Sign Up</h1>
               <ul className="steps steps-vertical w-60">
                 <li className="step step-primary">Complete the Form.</li>
                 <li className="step step-primary">Check Your email.</li>
@@ -113,7 +113,7 @@ const Signup = () => {
                 <li className="step step-primary">Your account activated</li>
               </ul>
               <div>
-                {" "}
+                <p>Have not received activation email?</p>
                 <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
                   <Link to="/re-active">Re-activate your account</Link>
                 </button>

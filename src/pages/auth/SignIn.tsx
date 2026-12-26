@@ -42,27 +42,22 @@ const SignIn = () => {
       {" "}
       <div className="hero bg-amber-50 ">
         {!show ? (
-          <div className="hero-content flex-col justify-between items-start lg:flex-row-reverse gap-10">
+          <div className="hero-content flex-col justify-between  lg:flex-row-reverse gap-10">
             <div>
-              <h1>Step by step to Signup</h1>
-              <ul className="steps steps-vertical w-60">
-                <li className="step step-primary">Complete the Form.</li>
-                <li className="step step-primary">Check Your email.</li>
-                <li className="step step-primary">
-                  Click on the Link provided.
-                </li>
-                <li className="step step-primary">Your account activated</li>
-              </ul>
-              <div>
-                {" "}
-                <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
-                  <Link to="/re-active">Re-activate your account</Link>
-                </button>
-              </div>
+              <h1 className="text-5xl font-bold text-purple-900">
+                Don't be late to place order Lunch
+                <br />
+                before
+                <span className="text-amber-600"> 9.30am</span>
+              </h1>
+              <p className="py-6 text-gray-600">
+                Orders close at <strong>9:30am</strong>. Late or cancel orders
+                can't be accepted.
+              </p>
             </div>
             <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
               <legend className="fieldset-legend  text-purple-900 text-4xl">
-                Registration
+                Login
               </legend>
               <form>
                 {formSignIn.map((fm, k) => (
@@ -80,12 +75,7 @@ const SignIn = () => {
                     />
                   </div>
                 ))}
-                <div className="text-amber-600">
-                  <ul>
-                    {pwdErrors.length > 0 &&
-                      pwdErrors.map((pwd) => <li key={pwd}>{pwd}</li>)}
-                  </ul>
-                </div>
+
                 {spinner ? (
                   <button
                     disabled
@@ -95,14 +85,22 @@ const SignIn = () => {
                     Loading
                   </button>
                 ) : (
-                  <button
-                    className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white"
-                    disabled={pwdErrors.length !== 0}
-                  >
+                  <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
                     Submit
                   </button>
                 )}
               </form>
+              <div>
+                <p className="p-3 text-gray-600 text-xl">
+                  Forget Password?{" "}
+                  <Link
+                    to="/forget-password"
+                    className="hover:text-amber-600 hover:text-xl"
+                  >
+                    Reset Now
+                  </Link>
+                </p>
+              </div>
             </fieldset>
           </div>
         ) : (
