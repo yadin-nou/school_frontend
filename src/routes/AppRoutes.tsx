@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import DefaultLayout from "../components/layout/DefaultLayout";
 import UserLayout from "../components/layout/UserLayout";
-import { HomePage, ReActiveUser, SignUp } from "../pages";
+import { HomePage, ReActiveUser, SignIn, SignUp } from "../pages";
 import VerifyUser from "../pages/auth/VerifyUser";
 
 const AppRoutes = () => {
@@ -14,9 +14,10 @@ const AppRoutes = () => {
           <Route path="/signup" element={<SignUp />}></Route>
           <Route path="/activate-user" element={<VerifyUser />}></Route>
           <Route path="/re-active" element={<ReActiveUser />}></Route>
+          <Route path="/login" element={<SignIn />}></Route>
           {/* <Route path="/books" element={<HomePage />}></Route>
           
-          <Route path="/login" element={<SignInPage />}></Route>
+       
           <Route path="/logout" element={<HomePage />}></Route>
           
           <Route path="/carts" element={<CartPage />}></Route> */}
