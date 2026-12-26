@@ -20,12 +20,14 @@ const processAPI = async ({
 }: DataMemberAPI): Promise<ApiResult> => {
   // Promise is the value which arrive later because :An async function always returns a Promise, so you write the type of the final value inside:
   try {
+    //console.log(url);
     const response = await axios<ApiResult>({ method, url, data, headers });
     const defaultMessages: Record<string, string> = {
       post: "Created successfully",
       put: "Updated successfully",
       patch: "Updated successfully",
       delete: "Deleted successfully",
+      //get: "Get successfully",
     };
     // 204 = success with no body
     if (response.status === 204) {

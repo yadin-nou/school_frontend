@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { SubmitEvent, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
 import { Link } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
+import { SignInUserAction } from "../../features/auth/authAction";
+import { toast } from "react-toastify";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
@@ -14,7 +16,7 @@ const SignIn = () => {
     email: "",
     password: "",
   };
-  const { formData, setFormData, pwdErrors, setPwdErrors, handleOnChange } =
+  const { formData, setFormData, handleOnChange } =
     useFormHook<SignInForm>(initial);
 
   const formSignIn = [
@@ -36,6 +38,23 @@ const SignIn = () => {
       value: formData.password,
     },
   ];
+
+  const handleSubmitSignInUser = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSpinner(true);
+    // console.log(formData);
+    const pendingREs = SignInUserAction(formData);
+    toast.promise(pendingREs, { pending: "Please wait..." });
+    const { status, message, payload } = await pendingREs;
+    if (status === "success") {
+      toast.success(message);
+      setSpinner(false);
+      console.log(payload);
+    } else {
+      toast.error(message);
+      setSpinner(false);
+    }
+  };
 
   return (
     <>
@@ -59,7 +78,7 @@ const SignIn = () => {
               <legend className="fieldset-legend  text-purple-900 text-4xl">
                 Login
               </legend>
-              <form>
+              <form onSubmit={handleSubmitSignInUser}>
                 {formSignIn.map((fm, k) => (
                   <div key={k + 1}>
                     <label className="label">{fm.label}</label>

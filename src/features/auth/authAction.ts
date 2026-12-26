@@ -1,6 +1,7 @@
 import {
   activateData,
   ReActiveUserAPI,
+  SignInUserAPI,
   signupNewUserAPI,
   userObj,
   VerifyUserAPI,
@@ -18,5 +19,10 @@ export const VerifyUserAction = async (data: activateData) => {
 
 export const ReactivateUserAction = async (data: userObj) => {
   const result = await ReActiveUserAPI(data);
+  return result;
+};
+
+export const SignInUserAction = async (data: userObj) => {
+  const result = await SignInUserAPI(data);
   return result;
 };

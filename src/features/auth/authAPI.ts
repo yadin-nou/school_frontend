@@ -61,3 +61,17 @@ export const ReActiveUserAPI = async (data: userObj) => {
   const result = await processAPI(user);
   return result;
 };
+
+export const SignInUserAPI = async (data: userObj) => {
+  // console.log(data);
+  const user: DataMemberAPI = {
+    method: "post",
+    url: urlRoute + "/login",
+    data,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+  const result = await processAPI(user);
+  return result;
+};
