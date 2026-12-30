@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
 import { SignInUserAction } from "../../features/auth/authAction";
 import { toast } from "react-toastify";
-import { getLocalStorage } from "../../localStorage/storage";
+import { setLocalStorage, setSessionStorage } from "../../localStorage/storage";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
@@ -51,13 +51,20 @@ const SignIn = () => {
       toast.success(result?.message);
       setSpinner(false);
       //store accessJWt and refreshJWT on the browser.
-      const { accessJWT, refreshJWT } = result?.payload;
-      // getLocalStorage(payload.accessJWt);
+      //destrure paylaod which accessJWt & refreshJWT are string.
+      //because payload data member is unknown datatype
+      type LoginPayload = {
+        accessJWT: string;
+        refreshJWT: string;
+      };
+      const { accessJWT, refreshJWT } = result?.payload as LoginPayload;
+      setLocalStorage(refreshJWT);
+      setSessionStorage(accessJWT);
       //call autoLoginAction
       //redirect to dashboard with the access role
       // if login from the prevoius location, please redirect back
 
-      console.log(accessJWT, refreshJWT);
+      //console.log(accessJWT, refreshJWT);
     } else {
       toast.error(result?.message);
       setSpinner(false);
