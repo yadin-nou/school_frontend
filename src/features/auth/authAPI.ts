@@ -62,6 +62,11 @@ export const ReActiveUserAPI = async (data: userObj) => {
   return result;
 };
 
+// type LoginPayload = {
+//   accessJWT: string;
+//   refreshJWT: string;
+// };
+
 export const SignInUserAPI = async (data: userObj) => {
   // console.log(data);
   const user: DataMemberAPI = {

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
 import { SignInUserAction } from "../../features/auth/authAction";
 import { toast } from "react-toastify";
+import { getLocalStorage } from "../../localStorage/storage";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
@@ -45,13 +46,20 @@ const SignIn = () => {
     // console.log(formData);
     const pendingREs = SignInUserAction(formData);
     toast.promise(pendingREs, { pending: "Please wait..." });
-    const { status, message, payload } = await pendingREs;
-    if (status === "success") {
-      toast.success(message);
+    const result = await pendingREs;
+    if (result?.status === "success") {
+      toast.success(result?.message);
       setSpinner(false);
-      console.log(payload);
+      //store accessJWt and refreshJWT on the browser.
+      const { accessJWT, refreshJWT } = result?.payload;
+      // getLocalStorage(payload.accessJWt);
+      //call autoLoginAction
+      //redirect to dashboard with the access role
+      // if login from the prevoius location, please redirect back
+
+      console.log(accessJWT, refreshJWT);
     } else {
-      toast.error(message);
+      toast.error(result?.message);
       setSpinner(false);
     }
   };
