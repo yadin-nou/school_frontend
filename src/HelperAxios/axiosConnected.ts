@@ -43,9 +43,9 @@ const processAPI = async ({
         message: "Unexpected response from server. Please refresh.",
       };
     }
-    console.log("status:", response.status);
-    console.log("content-type:", response.headers["content-type"]);
-    console.log("data:", response.data);
+    // console.log("status:", response.status);
+    // console.log("content-type:", response.headers["content-type"]);
+    // console.log("data:", response.data);
     return response.data;
   } catch (error) {
     //axios.isAxiosError(error) does  check, and the { message?: string; error?: string }

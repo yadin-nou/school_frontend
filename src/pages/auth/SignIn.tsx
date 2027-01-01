@@ -1,10 +1,12 @@
-import React, { SubmitEvent, useState } from "react";
+import { SubmitEvent, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
 import { Link } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
 import { SignInUserAction } from "../../features/auth/authAction";
 import { toast } from "react-toastify";
 import { setLocalStorage, setSessionStorage } from "../../localStorage/storage";
+import { useDispatch } from "react-redux";
+import { getUserAction } from "../../features/user/userAction";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
@@ -19,7 +21,7 @@ const SignIn = () => {
   };
   const { formData, setFormData, handleOnChange } =
     useFormHook<SignInForm>(initial);
-
+  const dispatch = useDispatch();
   const formSignIn = [
     {
       type: "email",
@@ -60,11 +62,10 @@ const SignIn = () => {
       const { accessJWT, refreshJWT } = result?.payload as LoginPayload;
       setLocalStorage(refreshJWT);
       setSessionStorage(accessJWT);
-      //call autoLoginAction
+      //call getUserAction;
+      await getUserAction(dispatch);
       //redirect to dashboard with the access role
       // if login from the prevoius location, please redirect back
-
-      //console.log(accessJWT, refreshJWT);
     } else {
       toast.error(result?.message);
       setSpinner(false);

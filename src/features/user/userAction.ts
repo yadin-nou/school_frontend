@@ -6,9 +6,28 @@ import { getUserAPI } from "./userAPI";
    like "Cannot access 'store' before initialization".
     import type is erased when the code is built, 
     so no cycle forms, and typeof store.dispatch still works on it.*/
-import type store from "../../redux/store";
+import type { Dispatch } from "@reduxjs/toolkit";
+import { removeSessionStorage } from "../../localStorage/storage";
+import { setUser } from "./userSlice";
 /*typeof store.dispatch turns the dispatch function into its type,
  Without typeof, TypeScript reports something like "Cannot find namespace 'store'".*/
-export const getUserAction = () => async (dis: typeof store.dispatch) => {
-  const result = await getUserAPI();
+// note: no "() =>" in front of async (dis:Dispatch)
+//because we will call getUserAction(dispatch) by use dispatch as argurment dispatch object
+//You pass dispatch into the function,
+//  and the function calls it itself with real action objects (setUser(...)). The function's result comes back from await, so user is the ApiResult.
+/*Compare the two changes:
+  - Before (thunk):	Definition:	() => async (dis) => {...}, Call:	dispatch(getUserAction())
+  - After (plain function): Definition: async (dis) => {...}, Call:getUserAction(dispatch) 
+*/
+export const getUserAction = async (dis: Dispatch) => {
+  const user = await getUserAPI();
+  if (user?.status === "error" && user?.message === "jwt expired") {
+    removeSessionStorage("accessJWT");
+    //dis(authoLoginUser())
+    //console.log(user?.message);
+  }
+  if (user?.status === "success") {
+    dis(setUser(user?.payload));
+  }
+  return user;
 };
