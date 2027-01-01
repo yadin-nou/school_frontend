@@ -26,9 +26,11 @@ export const getUserAction = async (dis: Dispatch) => {
     removeSessionStorage("accessJWT");
     AutoLoginAuthUser(dis);
     console.log(user?.message, "expired in getUserAction");
+    return;
   }
   if (user?.status === "error") {
     console.log(user?.message, "error in getUserAction ");
+    return;
   }
   if (user?.status === "success") {
     dis(setUser(user?.payload));
