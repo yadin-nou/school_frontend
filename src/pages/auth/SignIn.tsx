@@ -50,8 +50,6 @@ const SignIn = () => {
     toast.promise(pendingREs, { pending: "Please wait..." });
     const result = await pendingREs;
     if (result?.status === "success") {
-      toast.success(result?.message);
-      setSpinner(false);
       //store accessJWt and refreshJWT on the browser.
       //destrure paylaod which accessJWt & refreshJWT are string.
       //because payload data member is unknown datatype
@@ -63,10 +61,20 @@ const SignIn = () => {
       setLocalStorage(refreshJWT);
       setSessionStorage(accessJWT);
       //call getUserAction;
-      await getUserAction(dispatch);
+      const user = await getUserAction(dispatch);
+      //console.log(user?.status);
+      if (user?.status === "success") {
+        toast.success(user?.message);
+        setSpinner(false);
+      } else {
+        // console.log(user.status, " helo");
+        toast.error(user?.message);
+        setSpinner(false);
+      }
       //redirect to dashboard with the access role
       // if login from the prevoius location, please redirect back
     } else {
+      console.log(result);
       toast.error(result?.message);
       setSpinner(false);
     }

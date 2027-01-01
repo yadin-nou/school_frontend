@@ -24,10 +24,15 @@ export const getUserAction = async (dis: Dispatch) => {
   if (user?.status === "error" && user?.message === "jwt expired") {
     removeSessionStorage("accessJWT");
     //dis(authoLoginUser())
-    //console.log(user?.message);
+    console.log(user?.message, "expired");
+  }
+  if (user?.status === "error") {
+    console.log(user?.message, "error");
   }
   if (user?.status === "success") {
     dis(setUser(user?.payload));
+    console.log(user?.payload);
   }
+  //console.table(user);
   return user;
 };
