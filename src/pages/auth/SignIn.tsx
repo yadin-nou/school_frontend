@@ -4,7 +4,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
 import { SignInUserAction } from "../../features/auth/authAction";
 import { toast } from "react-toastify";
-import { setLocalStorage, setSessionStorage } from "../../localStorage/storage";
+import {
+  getLocalStorage,
+  getSessionStorage,
+  setLocalStorage,
+  setSessionStorage,
+} from "../../localStorage/storage";
 import { useDispatch } from "react-redux";
 import { getUserAction } from "../../features/user/userAction";
 import { useAppSelector } from "../../redux/hook";
@@ -12,6 +17,7 @@ import { Users } from "../../features/user/userSlice";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
+  const [linkSpinner, setLinkSpinner] = useState(false);
   const [show, setShow] = useState(false);
   const { user } = useAppSelector((state) => state.userInfo) as {
     user: Users | null;
@@ -88,82 +94,99 @@ const SignIn = () => {
   };
   const from = location.state?.from || "/user";
   useEffect(() => {
-    navi(from, { replace: true });
+    //if refresh page, we have to check storage first
+    if (getSessionStorage("accessJWT") || getLocalStorage("refreshJWT")) {
+      setLinkSpinner(true);
+      setTimeout(() => {
+        setLinkSpinner(false);
+        user?._id ? navi(from, { replace: true }) : getUserAction(dispatch);
+      }, 1000);
+    } else {
+      setLinkSpinner(false);
+    }
   }, [user?._id, navi]);
   return (
     <>
       {" "}
       <div className="hero bg-amber-50 ">
-        {!show ? (
-          <div className="hero-content flex-col justify-between  lg:flex-row-reverse gap-10">
-            <div>
-              <h1 className="text-5xl font-bold text-purple-900">
-                Don't be late to place order Lunch
-                <br />
-                before
-                <span className="text-amber-600"> 9.30am</span>
-              </h1>
-              <p className="py-6 text-gray-600">
-                Orders close at <strong>9:30am</strong>. Late or cancel orders
-                can't be accepted.
-              </p>
-            </div>
-            <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
-              <legend className="fieldset-legend  text-purple-900 text-4xl">
-                Login
-              </legend>
-              <form onSubmit={handleSubmitSignInUser}>
-                {formSignIn.map((fm, k) => (
-                  <div key={k + 1}>
-                    <label className="label">{fm.label}</label>
+        {!linkSpinner ? (
+          <>
+            {!show ? (
+              <div className="hero-content flex-col justify-between  lg:flex-row-reverse gap-10">
+                <div>
+                  <h1 className="text-5xl font-bold text-purple-900">
+                    Don't be late to place order Lunch
                     <br />
-                    <input
-                      type={fm.type}
-                      className="input text-gray-900 w-xs sm:w-xl" //// 320px on phones, 448px from 640px up
-                      placeholder={fm.placeholder}
-                      required={fm.required}
-                      name={fm.name}
-                      value={fm.value}
-                      onChange={handleOnChange}
-                    />
-                  </div>
-                ))}
+                    before
+                    <span className="text-amber-600"> 9.30am</span>
+                  </h1>
+                  <p className="py-6 text-gray-600">
+                    Orders close at <strong>9:30am</strong>. Late or cancel
+                    orders can't be accepted.
+                  </p>
+                </div>
+                <fieldset className="fieldset rounded-box  border w-full  mx-auto pt-2 p-1 ps-2 text-gray-500">
+                  <legend className="fieldset-legend  text-purple-900 text-4xl">
+                    Login
+                  </legend>
+                  <form onSubmit={handleSubmitSignInUser}>
+                    {formSignIn.map((fm, k) => (
+                      <div key={k + 1}>
+                        <label className="label">{fm.label}</label>
+                        <br />
+                        <input
+                          type={fm.type}
+                          className="input text-gray-900 w-xs sm:w-xl" //// 320px on phones, 448px from 640px up
+                          placeholder={fm.placeholder}
+                          required={fm.required}
+                          name={fm.name}
+                          value={fm.value}
+                          onChange={handleOnChange}
+                        />
+                      </div>
+                    ))}
 
-                {spinner ? (
-                  <button
-                    disabled
-                    className="btn w-full mt-2 mb-2 bg-purple-900 text-white"
-                  >
-                    <span className="loading loading-spinner"></span>
-                    Loading
-                  </button>
-                ) : (
-                  <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
-                    Submit
-                  </button>
-                )}
-              </form>
-              <div>
-                <p className="p-3 text-gray-600 text-xl">
-                  Forget Password?{" "}
-                  <Link
-                    to="/forget-password"
-                    className="hover:text-amber-600 hover:text-xl"
-                  >
-                    Reset Now
-                  </Link>
-                </p>
+                    {spinner ? (
+                      <button
+                        disabled
+                        className="btn w-full mt-2 mb-2 bg-purple-900 text-white"
+                      >
+                        <span className="loading loading-spinner"></span>
+                        Loading
+                      </button>
+                    ) : (
+                      <button className="btn w-full mt-2 mb-2  bg-purple-900 hover:bg-amber-600 text-white">
+                        Submit
+                      </button>
+                    )}
+                  </form>
+                  <div>
+                    <p className="p-3 text-gray-600 text-xl">
+                      Forget Password?{" "}
+                      <Link
+                        to="/forget-password"
+                        className="hover:text-amber-600 hover:text-xl"
+                      >
+                        Reset Now
+                      </Link>
+                    </p>
+                  </div>
+                </fieldset>
               </div>
-            </fieldset>
-          </div>
-        ) : (
-          <div className="hero-content lg:flex-row-reverse gap-10">
-            <AlertMessage
-              clc="alert-success"
-              mgs="Your account has been added, please check your email to
+            ) : (
+              <div className="hero-content lg:flex-row-reverse gap-10">
+                <AlertMessage
+                  clc="alert-success"
+                  mgs="Your account has been added, please check your email to
                 activate."
-            />
-          </div>
+                />
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <span className="loading loading-bars loading-xl"></span>
+          </>
         )}
       </div>
     </>
