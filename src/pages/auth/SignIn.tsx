@@ -14,6 +14,7 @@ import { useDispatch } from "react-redux";
 import { getUserAction } from "../../features/user/userAction";
 import { useAppSelector } from "../../redux/hook";
 import { Users } from "../../features/user/userSlice";
+import { LoginPayload } from "../../features/auth/authAPI";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
@@ -66,10 +67,7 @@ const SignIn = () => {
       //store accessJWt and refreshJWT on the browser.
       //destrure paylaod which accessJWt & refreshJWT are string.
       //because payload data member is unknown datatype
-      type LoginPayload = {
-        accessJWT: string;
-        refreshJWT: string;
-      };
+
       const { accessJWT, refreshJWT } = result?.payload as LoginPayload;
       setLocalStorage(refreshJWT);
       setSessionStorage(accessJWT);

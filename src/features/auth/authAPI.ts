@@ -1,3 +1,4 @@
+import { authHeadersRefreshJWT } from "../../HelperAxios/authHeader";
 import processAPI, { DataMemberAPI } from "../../HelperAxios/axiosConnected";
 
 const authRoute = "/api/v1/auth";
@@ -16,6 +17,10 @@ export type userObj = {
   cpassword?: string;
 };
 
+export type LoginPayload = {
+  accessJWT: string;
+  refreshJWT: string;
+};
 export const signupNewUserAPI = async (data: userObj) => {
   //  console.log(urlRoute);
   data.cpassword = undefined; // make cpassword to empty
@@ -71,6 +76,16 @@ export const SignInUserAPI = async (data: userObj) => {
     headers: {
       "Content-Type": "application/json",
     },
+  };
+  const result = await processAPI(user);
+  return result;
+};
+
+export const getNewAccessJWTAPI = async () => {
+  const user: DataMemberAPI = {
+    method: "get",
+    url: urlRoute + "/renew-jwt",
+    headers: authHeadersRefreshJWT({ "Content-Type": "application/json" }),
   };
   const result = await processAPI(user);
   return result;
