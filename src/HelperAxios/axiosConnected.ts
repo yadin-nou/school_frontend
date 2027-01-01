@@ -1,4 +1,5 @@
 import axios, { type AxiosRequestConfig, type Method } from "axios";
+import { GiConsoleController } from "react-icons/gi";
 export interface DataMemberAPI {
   method: Method; // "get", "post", "put", "patch", "delete"
   url: string;
@@ -20,14 +21,20 @@ const processAPI = async ({
 }: DataMemberAPI): Promise<ApiResult> => {
   // Promise is the value which arrive later because :An async function always returns a Promise, so you write the type of the final value inside:
   try {
-    //console.log(url);
-    const response = await axios<ApiResult>({ method, url, data, headers });
+    console.log(url, ",", method, ",", data, headers);
+    const isGet = method.toLowerCase() === "get";
+    const response = await axios<ApiResult>({
+      method,
+      url,
+      data,
+      headers,
+    });
     const defaultMessages: Record<string, string> = {
       post: "Created successfully",
       put: "Updated successfully",
       patch: "Updated successfully",
       delete: "Deleted successfully",
-      //get: "Get successfully",
+      // get: "Get successfully",
     };
     // 204 = success with no body
     if (response.status === 204) {
@@ -38,14 +45,13 @@ const processAPI = async ({
     }
 
     if (!response.data || typeof response.data !== "object") {
+      //console.log(response.data);
       return {
         status: "error",
         message: "Unexpected response from server. Please refresh.",
       };
     }
-    // console.log("status:", response.status);
-    // console.log("content-type:", response.headers["content-type"]);
-    // console.log("data:", response.data);
+
     return response.data;
   } catch (error) {
     //axios.isAxiosError(error) does  check, and the { message?: string; error?: string }
