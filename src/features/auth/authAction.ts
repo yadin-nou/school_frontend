@@ -49,11 +49,12 @@ export const AutoLoginAuthUser = async (dis: Dispatch) => {
   const refreshJWT = getLocalStorage("refreshJWT");
   if (refreshJWT) {
     const result = await getNewAccessJWTAPI();
-    const { accessJWT } = result?.payload as LoginPayload;
-    if (accessJWT) {
-      console.log(accessJWT, "Renew Access JWT by refresh");
+    // console.log(result, "get New Access JWT API");
+    if (result?.status === "success") {
+      const accessToken = result?.payload as string;
+      console.log(accessToken, "Renew Access JWT by refresh");
       //set new AccessJWT to store in broswer
-      setSessionStorage(accessJWT);
+      setSessionStorage(accessToken);
       getUserAction(dis);
       console.log("Renew Access JWT succesfully");
     } else {

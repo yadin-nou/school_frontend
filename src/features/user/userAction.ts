@@ -28,7 +28,7 @@ export const getUserAction = async (dis: Dispatch) => {
     console.log(user?.message, "expired in getUserAction");
   }
   if (user?.status === "error") {
-    console.log(user?.message, "error");
+    console.log(user?.message, "error in getUserAction ");
   }
   if (user?.status === "success") {
     dis(setUser(user?.payload));
