@@ -66,13 +66,13 @@ const SignIn = () => {
       if (user?.status === "success") {
         toast.success(user?.message);
         setSpinner(false);
+        //redirect to dashboard with the access role
+        // if login from the prevoius location, please redirect back
       } else {
         // console.log(user.status, " helo");
         toast.error(user?.message);
         setSpinner(false);
       }
-      //redirect to dashboard with the access role
-      // if login from the prevoius location, please redirect back
     } else {
       console.log(result);
       toast.error(result?.message);

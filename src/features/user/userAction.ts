@@ -31,7 +31,7 @@ export const getUserAction = async (dis: Dispatch) => {
   }
   if (user?.status === "success") {
     dis(setUser(user?.payload));
-    console.log(user?.payload);
+    // console.log(user?.payload);
   }
   //console.table(user);
   return user;
