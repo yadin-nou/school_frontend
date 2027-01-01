@@ -1,16 +1,23 @@
-import { SubmitEvent, useState } from "react";
+import { SubmitEvent, useEffect, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
 import { SignInUserAction } from "../../features/auth/authAction";
 import { toast } from "react-toastify";
 import { setLocalStorage, setSessionStorage } from "../../localStorage/storage";
 import { useDispatch } from "react-redux";
 import { getUserAction } from "../../features/user/userAction";
+import { useAppSelector } from "../../redux/hook";
+import { Users } from "../../features/user/userSlice";
 
 const SignIn = () => {
   const [spinner, setSpinner] = useState(false);
   const [show, setShow] = useState(false);
+  const { user } = useAppSelector((state) => state.userInfo) as {
+    user: Users | null;
+  };
+  const navi = useNavigate();
+  const location = useLocation();
   type SignInForm = {
     email: string;
     password: string;
@@ -61,16 +68,16 @@ const SignIn = () => {
       setLocalStorage(refreshJWT);
       setSessionStorage(accessJWT);
       //call getUserAction;
-      const user = await getUserAction(dispatch);
+      const userDispatch = await getUserAction(dispatch);
       //console.log(user?.status);
-      if (user?.status === "success") {
-        toast.success(user?.message);
+      if (userDispatch?.status === "success") {
+        toast.success(userDispatch?.message);
         setSpinner(false);
-        //redirect to dashboard with the access role
-        // if login from the prevoius location, please redirect back
+        // if login from the prevoius location,please check the useEffect();
+        return;
       } else {
         // console.log(user.status, " helo");
-        toast.error(user?.message);
+        toast.error(userDispatch?.message);
         setSpinner(false);
       }
     } else {
@@ -79,7 +86,10 @@ const SignIn = () => {
       setSpinner(false);
     }
   };
-
+  const from = location.state?.from || "/user";
+  useEffect(() => {
+    navi(from, { replace: true });
+  }, [user?._id, navi]);
   return (
     <>
       {" "}
