@@ -9,6 +9,7 @@ import { getUserAPI } from "./userAPI";
 import type { Dispatch } from "@reduxjs/toolkit";
 import { removeSessionStorage } from "../../localStorage/storage";
 import { setUser } from "./userSlice";
+import { AutoLoginAuthUser } from "../auth/authAction";
 /*typeof store.dispatch turns the dispatch function into its type,
  Without typeof, TypeScript reports something like "Cannot find namespace 'store'".*/
 // note: no "() =>" in front of async (dis:Dispatch)
@@ -23,8 +24,8 @@ export const getUserAction = async (dis: Dispatch) => {
   const user = await getUserAPI();
   if (user?.status === "error" && user?.message === "jwt expired") {
     removeSessionStorage("accessJWT");
-    //dis(authoLoginUser())
-    console.log(user?.message, "expired");
+    AutoLoginAuthUser(dis);
+    console.log(user?.message, "expired in getUserAction");
   }
   if (user?.status === "error") {
     console.log(user?.message, "error");

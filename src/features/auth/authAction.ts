@@ -17,6 +17,7 @@ import {
   setSessionStorage,
 } from "../../localStorage/storage";
 import { getUserAction } from "../user/userAction";
+import { setUser } from "../user/userSlice";
 
 export const signupNewUserAction = async (data: userObj) => {
   const result = await signupNewUserAPI(data);
@@ -59,6 +60,7 @@ export const AutoLoginAuthUser = async (dis: Dispatch) => {
       console.log("RefreshJWT Expired too");
       removeLocalStorage("refreshJWT");
       removeSessionStorage("accessJWT");
+      dis(setUser(null));
     }
   }
 };

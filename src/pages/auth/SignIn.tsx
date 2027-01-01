@@ -2,7 +2,10 @@ import { SubmitEvent, useEffect, useState } from "react";
 import useFormHook from "../../hooks/useFormHook";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AlertMessage from "../../components/alert/AlertMessage";
-import { SignInUserAction } from "../../features/auth/authAction";
+import {
+  AutoLoginAuthUser,
+  SignInUserAction,
+} from "../../features/auth/authAction";
 import { toast } from "react-toastify";
 import {
   getLocalStorage,
@@ -97,7 +100,7 @@ const SignIn = () => {
       setLinkSpinner(true);
       setTimeout(() => {
         setLinkSpinner(false);
-        user?._id ? navi(from, { replace: true }) : getUserAction(dispatch);
+        user?._id ? navi(from, { replace: true }) : AutoLoginAuthUser(dispatch);
       }, 1000);
     } else {
       setLinkSpinner(false);
