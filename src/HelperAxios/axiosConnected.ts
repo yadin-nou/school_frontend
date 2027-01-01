@@ -21,7 +21,7 @@ const processAPI = async ({
 }: DataMemberAPI): Promise<ApiResult> => {
   // Promise is the value which arrive later because :An async function always returns a Promise, so you write the type of the final value inside:
   try {
-    console.log(url, ",", method, ",", data, headers);
+    //console.log(url, ",", method, ",", data, headers);
     const isGet = method.toLowerCase() === "get";
     const response = await axios<ApiResult>({
       method,

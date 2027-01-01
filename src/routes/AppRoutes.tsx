@@ -1,10 +1,32 @@
 import { Route, Routes } from "react-router-dom";
 import DefaultLayout from "../components/layout/DefaultLayout";
 import UserLayout from "../components/layout/UserLayout";
-import { HomePage, ReActiveUser, SignIn, SignUp } from "../pages";
+import {
+  AdminDashboard,
+  HomePage,
+  PageNotFound,
+  ParentDashboard,
+  ReActiveUser,
+  SignIn,
+  SignUp,
+  StaffDashboard,
+} from "../pages";
 import VerifyUser from "../pages/auth/VerifyUser";
 
+import { useAppSelector } from "../redux/hook";
+import { Users } from "../features/user/userSlice";
+
 const AppRoutes = () => {
+  //we identify shape of userInfo by refer as user:Users|null
+  //The as keyword forces TypeScript to override its own guess with the shape you provide
+  // { user: ... } matches the wrapper object returned by state.userInfo.
+  //Users | null (a union type) means user can be either a full Users object (email, fName, lName, phone, role) or null when nobody is logged in.
+  const { user } = useAppSelector((state) => state.userInfo) as {
+    user: Users | null;
+  };
+  const isAdmin = user?.role === "admin";
+  const isStaff = user?.role === "staff";
+  const isParent = user?.role === "parent";
   return (
     <>
       {" "}
@@ -30,24 +52,42 @@ const AppRoutes = () => {
 
         <Route path="/user" element={<UserLayout />}>
           {/*Parent Route*/}
-
-          {/* <Route index element={<DashboardPage />}></Route>
-          <Route path="/user/profile" element={<ProfilePage />}></Route> */}
+          {
+            isParent && (
+              <>
+                <Route index element={<ParentDashboard />}></Route>
+              </>
+            )
+            /*
+          <Route path="/user/profile" element={<ProfilePage />}></Route> */
+          }
 
           {/*Staff Route*/}
-
-          {/* <Route index element={<DashboardPage />}></Route>
-          <Route path="/user/profile" element={<ProfilePage />}></Route> */}
+          {
+            isStaff && (
+              <>
+                <Route index element={<StaffDashboard />}></Route>
+              </>
+            )
+            /*
+          <Route path="/user/profile" element={<ProfilePage />}></Route> */
+          }
 
           {/*Admin Route*/}
-
-          {/* <Route
+          {
+            isAdmin && (
+              <>
+                <Route index element={<AdminDashboard />}></Route>
+              </>
+            )
+            /* <Route
             path="/user/reviews"
             element={user?.role === "admin" ? <Reviewspage /> : msg}
-          ></Route> */}
+          ></Route> */
+          }
 
           {/*Page not found*/}
-          {/* <Route path="*" element={<PageNotFound />}></Route> */}
+          <Route path="*" element={<PageNotFound />}></Route>
         </Route>
       </Routes>
     </>
