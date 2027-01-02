@@ -3,6 +3,7 @@ import canTeenLogo from "../../assets/school-canteen-logo.png";
 import { useAppSelector } from "../../redux/hook";
 import { Users } from "../../features/user/userSlice";
 import { CartView } from "../../pages";
+import ProfileAvatar from "../../assets/avatar.png";
 
 const Header = () => {
   const { user } = useAppSelector((state) => state.userInfo) as {
@@ -121,7 +122,7 @@ const Header = () => {
                     <div className="w-10 rounded-full">
                       <img
                         alt="Tailwind CSS Navbar component"
-                        src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                        src={ProfileAvatar}
                       />
                     </div>
                   </div>
