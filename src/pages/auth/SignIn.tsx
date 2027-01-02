@@ -116,7 +116,7 @@ const SignIn = () => {
               <div className="hero-content flex-col justify-between  lg:flex-row-reverse gap-10">
                 <div>
                   <h1 className="text-5xl font-bold text-purple-900">
-                    Don't be late to place order Lunch
+                    Don't be late to place lunch order
                     <br />
                     before
                     <span className="text-amber-600"> 9.30am</span>

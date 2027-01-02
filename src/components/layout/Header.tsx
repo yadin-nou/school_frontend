@@ -47,8 +47,11 @@ const Header = () => {
             <img
               src={canTeenLogo}
               alt="school canteen logo"
-              className="cursor-pointer"
+              className="cursor-pointer w-15 h-15"
             />
+            <p className="p-2">
+              {!user?._id ? "School Canteen" : `Welcome, ${user?.fName}`}
+            </p>
           </div>
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
@@ -93,7 +96,7 @@ const Header = () => {
               </>
             ) : (
               <>
-                <ul className="menu menu-horizontal px-1">
+                {/* <ul className="menu menu-horizontal px-1">
                   <li>
                     <NavLink to="/login" className={linkClass}>
                       DashBoard
@@ -105,11 +108,51 @@ const Header = () => {
                     </NavLink>
                   </li>
                   <li>
-                    <NavLink to="/cart" className={linkClass}>
-                      Cart
-                    </NavLink>
+                    <CartView />
                   </li>
-                </ul>
+                </ul> */}
+
+                <div className="dropdown dropdown-end">
+                  <div
+                    tabIndex={0}
+                    role="button"
+                    className="btn btn-ghost btn-circle avatar"
+                  >
+                    <div className="w-10 rounded-full">
+                      <img
+                        alt="Tailwind CSS Navbar component"
+                        src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                      />
+                    </div>
+                  </div>
+                  <ul
+                    tabIndex={-1}
+                    className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                  >
+                    <li>
+                      <NavLink to="/login" className={linkClass}>
+                        DashBoard
+                        <span className="badge">New</span>
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink to="/profile" className={linkClass}>
+                        Profile
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink to="/setting" className={linkClass}>
+                        Setting
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink to="/logout" className={linkClass}>
+                        Logout
+                      </NavLink>
+                    </li>
+                  </ul>
+                </div>
+                <CartView />
               </>
             )}
           </div>
