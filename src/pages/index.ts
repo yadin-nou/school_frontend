@@ -7,3 +7,4 @@ export { default as AdminDashboard } from "./adminDashboard/AdminDashbaoard";
 export { default as ParentDashboard } from "./parentDashboard/ParentDashbaoard";
 export { default as StaffDashboard } from "./staffDashboard/StaffDashboard";
 export { default as PageNotFound } from "./not_found/PageNotFound";
+export { default as CartView } from "../components/cart/CartCustom";

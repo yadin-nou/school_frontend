@@ -1,8 +1,17 @@
 import { Link, NavLink } from "react-router-dom";
 import canTeenLogo from "../../assets/school-canteen-logo.png";
+import { useAppSelector } from "../../redux/hook";
+import { Users } from "../../features/user/userSlice";
+import { CartView } from "../../pages";
+
 const Header = () => {
+  const { user } = useAppSelector((state) => state.userInfo) as {
+    user: Users | null;
+  };
+
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `btn text-white hover:bg-amber-600 ${isActive ? "bg-amber-600" : "bg-purple-900"}`;
+
   return (
     <>
       <div className="max-lg:collapse bg-base-200 lg:mb-3 shadow-sm w-full rounded-md">
@@ -61,18 +70,48 @@ const Header = () => {
           </div>
 
           <div className="navbar-end">
-            <ul className="menu menu-horizontal px-1">
-              <li>
-                <NavLink to="/login" className={linkClass}>
-                  Login
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/signup" className={linkClass}>
-                  Signup
-                </NavLink>
-              </li>
-            </ul>
+            {!user?._id ? (
+              <>
+                <ul className="menu menu-horizontal px-1">
+                  <li>
+                    <NavLink to="/login" className={linkClass}>
+                      Login
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/signup" className={linkClass}>
+                      Signup
+                    </NavLink>
+                  </li>
+                  <li>
+                    {/* <NavLink to="/cart" className={linkClass}>
+                      Cart
+                    </NavLink> */}
+                    <CartView />
+                  </li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <ul className="menu menu-horizontal px-1">
+                  <li>
+                    <NavLink to="/login" className={linkClass}>
+                      DashBoard
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/logout" className={linkClass}>
+                      Logout
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/cart" className={linkClass}>
+                      Cart
+                    </NavLink>
+                  </li>
+                </ul>
+              </>
+            )}
           </div>
         </div>
         {/* Menu in mobile view */}
