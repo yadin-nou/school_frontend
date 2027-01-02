@@ -47,6 +47,7 @@ export const AutoLoginAuthUser = async (dis: Dispatch) => {
     return;
   }
   const refreshJWT = getLocalStorage("refreshJWT");
+
   if (refreshJWT) {
     const result = await getNewAccessJWTAPI();
     // console.log(result, "get New Access JWT API");
@@ -59,6 +60,7 @@ export const AutoLoginAuthUser = async (dis: Dispatch) => {
       console.log("Renew Access JWT succesfully");
     } else {
       console.log("RefreshJWT Expired too");
+
       removeLocalStorage("refreshJWT");
       removeSessionStorage("accessJWT");
       dis(setUser(null));

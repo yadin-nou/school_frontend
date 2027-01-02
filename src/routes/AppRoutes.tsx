@@ -49,7 +49,6 @@ const AppRoutes = () => {
           ></Route>
           <Route path="*" element={<PageNotFound />}></Route> */}
         </Route>
-
         <Route path="/user" element={<UserLayout />}>
           {/*Parent Route*/}
           {
